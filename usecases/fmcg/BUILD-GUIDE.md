@@ -35,7 +35,7 @@ FY2026-27 is only partly complete. Comparing it with the whole of FY2025-26 woul
 </details>
 
 ### Challenge 1.4 · Foundry IQ knowledge base over trade terms and market reports (40 min)
-Your project is **already connected** to the shared search service (connection `srch-<alias>`), so **Knowledge** opens straight on your knowledge bases; there is no Connect step. In **Foundry portal → Build → Knowledge**, create knowledge source `ks-<alias>-fmcg-docs` from `data/docs/` and knowledge base `kb-<alias>-fmcg` (query planning on, reasoning effort **low**). For an **Azure Blob Storage** knowledge source pick storage account `stfdeb35tric`, your container `docs-<alias>`, and Authentication type **System assigned identity** (not API Key). Leave the source's *chat completions model* empty; choose `gpt-5-mini` on the knowledge base itself. Test: *"What growth rebate does MetroMart earn at 12 % growth?"*
+Your project is **already connected** to the shared search service (connection `srch-<alias>`), so **Knowledge** opens straight on your knowledge bases; there is no Connect step. In **Foundry portal → Build → Knowledge**, create knowledge source `ks-<alias>-fmcg-docs` from `data/docs/` and knowledge base `kb-<alias>-fmcg` (query planning on, reasoning effort **low**). For an **Azure Blob Storage** knowledge source pick storage account `stfdeb4iehht`, your container `docs-<alias>`, and Authentication type **System assigned identity** (not API Key). **If creation fails with *Failed to fetch storage account key … 403***, you skipped this: on the **General** tab tick **Authenticate using managed identity** (System-assigned) and use System assigned identity for the vectorizer too. Leave the source's *chat completions model* empty; choose `gpt-5-mini` on the knowledge base itself. Test: *"What growth rebate does MetroMart earn at 12 % growth?"*
 
 **Done when:** the answer cites TTA-MM-FY27 and says 2.0 % (the 8–15 % tier), applied to the whole FY net sell-in value.
 
@@ -51,6 +51,8 @@ In **Build → Agents**, create `fmcg-agent-<alias>`, connect the knowledge base
 3. *What did the competitor brief say about Fizzora?*
 
 Copy the knowledge-base **connection name** into `.env` (`KB_CONNECTION_NAME`, `KNOWLEDGE_BASE_NAME`).
+
+> **Create the knowledge-base connection once.** Use the portal's **Connect** *or* `create_kb_connection.py`, not both, and check the project picker (top left) shows **your** project `proj-<alias>` first. `KB_CONNECTION_NAME` in `.env` must name a connection that exists in your project.
 
 **Done when (Day 1 checkpoint):** three cited answers and `doctor` all OK.
 
@@ -69,6 +71,8 @@ python common/starter/agent_app.py deploy --usecase fmcg
 python common/starter/agent_app.py chat --usecase fmcg
 ```
 Ask: *"What is MetroMart's like-for-like YTD net sales growth?"* and check it against your 1.3 result.
+
+> **Ask data questions from the terminal, not the portal playground.** The semantic-layer tools run on your VM inside `agent_app.py chat`; in the portal they fail with *A user error occurred while executing a tool call*. Document-only questions still work in the portal.
 
 **Done when:** the numbers match and the console shows `[semantic] query_metrics(...)`.
 

@@ -36,7 +36,7 @@ Also cover:
 
 | Evidence | How |
 |---|---|
-| Conversation and tool-call trace | Foundry portal → Agents → your agent → **Traces / Monitor** (needs Application Insights connected to the project; ask your facilitator). Screenshot one trace showing the MCP call and the function calls. |
+| Conversation and tool-call trace | Batch 4 projects have no Application Insights connection, so use the tool-call log that `agent_app.py chat` / `batch` prints and saves in `runs\*.jsonl` (your facilitator can show portal tracing in `proj-facilitator`). Screenshot one trace showing the MCP call and the function calls. |
 | Agent version history | Each `deploy` creates a new version. List the versions and what changed (prompt, tools). |
 | Evaluation history | Your `runs/*.eval.md` reports and Foundry evaluation runs |
 | Data lineage for numbers | `semantic://` citations in answers + `sql` in the tool result (log it) |

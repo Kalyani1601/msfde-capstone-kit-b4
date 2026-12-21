@@ -48,7 +48,7 @@ python -m common.semantic_layer usecases/manufacturing/data/semantic/semantic_mo
 ### Challenge 1.4 · Foundry IQ knowledge base over the quality documents (40 min)
 In the **Foundry portal (new Foundry) → Build → Knowledge**, create the items below. Your project is **already connected** to the shared search service (connection `srch-<alias>`), so **Knowledge** opens straight on your knowledge bases; there is no Connect step.
 
-For an **Azure Blob Storage** knowledge source pick storage account `stfdeb35tric`, your container `docs-<alias>`, and Authentication type **System assigned identity** (not API Key). Leave the source's *chat completions model* empty; choose `gpt-5-mini` on the knowledge base itself.
+For an **Azure Blob Storage** knowledge source pick storage account `stfdeb4iehht`, your container `docs-<alias>`, and Authentication type **System assigned identity** (not API Key). **If creation fails with *Failed to fetch storage account key … 403***, you skipped this: on the **General** tab tick **Authenticate using managed identity** (System-assigned) and use System assigned identity for the vectorizer too. Leave the source's *chat completions model* empty; choose `gpt-5-mini` on the knowledge base itself.
 
 - a **knowledge source** with all files from `data/docs/` (name: `ks-<alias>-mfg-docs`)
 - a **knowledge base** `kb-<alias>-mfg` that uses it, with an LLM for query planning (your chat deployment) and retrieval reasoning effort **low**
@@ -82,6 +82,8 @@ In **Build → Agents**, create an agent `mfg-agent-<alias>` on your model deplo
 
 Then find the **connection name** the portal created for the knowledge base (project → **Connected resources / Connections**, category Remote tool). Put it in `.env` as `KB_CONNECTION_NAME`, along with `KNOWLEDGE_BASE_NAME`.
 
+> **Create the knowledge-base connection once.** Use the portal's **Connect** *or* `create_kb_connection.py`, not both, and check the project picker (top left) shows **your** project `proj-<alias>` first. `KB_CONNECTION_NAME` in `.env` must name a connection that exists in your project.
+
 **Done when (Day 1 checkpoint):** three cited answers, blockers logged, `.env` complete, and `doctor` shows all OK.
 
 <details><summary>Hint: no connection was created / I prefer code</summary>
@@ -102,6 +104,8 @@ python common/starter/agent_app.py chat --usecase manufacturing
 ```
 
 Ask: *"What was the POR-GAS PPM for HX-220 by month?"* and check it against your CLI result from 1.3.
+
+> **Ask data questions from the terminal, not the portal playground.** The semantic-layer tools run on your VM inside `agent_app.py chat`; in the portal they fail with *A user error occurred while executing a tool call*. Document-only questions still work in the portal.
 
 **Done when:** the answer matches the CLI numbers and the console shows `[semantic] query_metrics(...)`.
 

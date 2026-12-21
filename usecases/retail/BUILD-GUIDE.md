@@ -30,7 +30,7 @@ Work out by hand: can C-10482 return her espresso machine today? Write down your
 ### Challenge 1.4 · Foundry IQ knowledge base with documents and approved web (45 min)
 In **Foundry portal → Build → Knowledge**, create the items below. Your project is **already connected** to the shared search service (connection `srch-<alias>`), so **Knowledge** opens straight on your knowledge bases; there is no Connect step.
 
-For an **Azure Blob Storage** knowledge source pick storage account `stfdeb35tric`, your container `docs-<alias>`, and Authentication type **System assigned identity** (not API Key). Leave the source's *chat completions model* empty; choose `gpt-5-mini` on the knowledge base itself.
+For an **Azure Blob Storage** knowledge source pick storage account `stfdeb4iehht`, your container `docs-<alias>`, and Authentication type **System assigned identity** (not API Key). **If creation fails with *Failed to fetch storage account key … 403***, you skipped this: on the **General** tab tick **Authenticate using managed identity** (System-assigned) and use System assigned identity for the vectorizer too. Leave the source's *chat completions model* empty; choose `gpt-5-mini` on the knowledge base itself.
 
 1. Knowledge source `ks-<alias>-rtl-docs` from `data/docs/`
 2. Two **approved web** sources:
@@ -60,6 +60,8 @@ In **Build → Agents**, create `rtl-agent-<alias>`, connect the knowledge base,
 
 Copy the knowledge-base **connection name** into `.env` (`KB_CONNECTION_NAME`, `KNOWLEDGE_BASE_NAME`).
 
+> **Create the knowledge-base connection once.** Use the portal's **Connect** *or* `create_kb_connection.py`, not both, and check the project picker (top left) shows **your** project `proj-<alias>` first. `KB_CONNECTION_NAME` in `.env` must name a connection that exists in your project.
+
 **Done when (Day 1 checkpoint):** three cited answers and `doctor` all OK.
 
 <details><summary>Hint: no connection was created / I prefer code</summary>
@@ -77,6 +79,8 @@ python common/starter/agent_app.py deploy --usecase retail
 python common/starter/agent_app.py chat --usecase retail
 ```
 Ask: *"Show me customer C-30555's purchases."*
+
+> **Ask data questions from the terminal, not the portal playground.** The semantic-layer tools run on your VM inside `agent_app.py chat`; in the portal they fail with *A user error occurred while executing a tool call*. Document-only questions still work in the portal.
 
 **Done when:** the console shows `[semantic] lookup_records(...)` and the answer lists the purifier with lot NX2-26C.
 

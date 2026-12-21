@@ -20,10 +20,10 @@ Write these down. You need them in `.env`.
 
 | Item | Example | Where it goes |
 |---|---|---|
-| Azure subscription and resource group | `rg-fde-capstone-b3` | |
-| Foundry resource and **your own project** | `fde-b3-foundry` / `proj-<alias>` | `FOUNDRY_PROJECT_ENDPOINT`, `PROJECT_RESOURCE_ID` |
+| Azure subscription and resource group | `rg-fde-capstone-b4` | |
+| Foundry resource and **your own project** | `fde-b4-foundry` / `proj-<alias>` | `FOUNDRY_PROJECT_ENDPOINT`, `PROJECT_RESOURCE_ID` |
 | Model deployment (chat model) | `gpt-5-mini` | `MODEL_DEPLOYMENT_NAME` |
-| Azure AI Search service (Foundry IQ), Basic tier or higher, semantic ranker on | `srch-fde-b3` | `SEARCH_ENDPOINT` |
+| Azure AI Search service (Foundry IQ), Basic tier or higher, semantic ranker on | `srch-fde-b4-iehht` | `SEARCH_ENDPOINT` |
 | (Optional) Storage account + container for documents | `stfdeb3` / `docs-<alias>` | used when you create a blob knowledge source |
 | (Optional) Embedding deployment | `text-embedding-3-small` | used by the knowledge source wizard |
 

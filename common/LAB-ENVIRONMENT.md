@@ -7,20 +7,20 @@ You sign in as **fdeuserN@justlabs.online** (your facilitator gives you N). Ever
 | Foundry portal | https://ai.azure.com (make sure the **New Foundry** toggle is on) |
 | Azure portal | https://portal.azure.com |
 | Subscription | Microsoft Azure Sponsorship (`e68da77e-d26f-4da2-92d5-d5b490dc0014`) |
-| Resource group | `rg-fde-capstone-b3` |
-| Foundry resource | `fde-b3-foundry` (East US 2) |
+| Resource group | `rg-fde-capstone-b4` |
+| Foundry resource | `fde-b4-foundry` (East US 2) |
 | **Your project** | `proj-fdeuserN` |
-| Project endpoint | `https://fde-b3-foundry-5tric.services.ai.azure.com/api/projects/proj-fdeuserN` |
+| Project endpoint | `https://fde-b4-foundry-iehht.services.ai.azure.com/api/projects/proj-fdeuserN` |
 | Chat model deployment | `gpt-5-mini` (shared) |
 | Embedding deployment | `text-embedding-3-small` (shared, used by knowledge sources) |
-| Azure AI Search (Foundry IQ) | `srch-fde-b3-5tric` (S2, East US): `https://srch-fde-b3-5tric.search.windows.net` |
-| Storage account | `stfdeb35tric`, container **`docs-fdeuserN`** for your documents |
+| Azure AI Search (Foundry IQ) | `srch-fde-b4-iehht` (S2, East US): `https://srch-fde-b4-iehht.search.windows.net` |
+| Storage account | `stfdeb4iehht`, container **`docs-fdeuserN`** for your documents |
 | Web knowledge source (Retail) | Enabled in this subscription |
-| Connections in your project | `srch-fdeuserN` (Foundry IQ, keyless) and `appi-fdeuserN` (Application Insights for traces), already created |
+| Connections in your project | `srch-fdeuserN` (Foundry IQ, keyless), already created. You add one knowledge-base connection in Challenge 1.5 |
 
 ## Naming rule: shared services
 
-The search service and storage account are shared by about 60 people. Prefix everything you create with your user name:
+The search service and storage account are shared by about 40 people. Prefix everything you create with your user name:
 
 - knowledge sources: `ks-fdeuserN-<usecase>-docs`, `ks-fdeuserN-rtl-web`
 - knowledge base: `kb-fdeuserN-<usecase>`
@@ -60,7 +60,7 @@ Every command in this kit runs **from the repo folder** with the virtual environ
 Upload your use case's documents to your container:
 
 ```powershell
-az storage blob upload-batch --account-name stfdeb35tric --auth-mode login -d docs-fdeuserN -s usecases\<usecase>\data\docs --destination-path <usecase>
+az storage blob upload-batch --account-name stfdeb4iehht --auth-mode login -d docs-fdeuserN -s usecases\<usecase>\data\docs --destination-path <usecase>
 ```
 
 (Retail: also upload `data/web-snapshots` to folder `retail-web` for the snapshot knowledge source.)

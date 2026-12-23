@@ -21,7 +21,7 @@ Write these down. You need them in `.env`.
 | Item | Example | Where it goes |
 |---|---|---|
 | Azure subscription and resource group | `rg-fde-capstone-b4` | |
-| Foundry resource and **your own project** | `fde-b4-foundry` / `proj-<alias>` | `FOUNDRY_PROJECT_ENDPOINT`, `PROJECT_RESOURCE_ID` |
+| Foundry resource and **your own project** | `fde-b4-foundry` / `proj-fdeuser17` | `FOUNDRY_PROJECT_ENDPOINT`, `PROJECT_RESOURCE_ID` |
 | Model deployment (chat model) | `gpt-5-mini` | `MODEL_DEPLOYMENT_NAME` |
 | Azure AI Search service (Foundry IQ), Basic tier or higher, semantic ranker on | `srch-fde-b4-iehht` | `SEARCH_ENDPOINT` |
 | (Optional) Storage account + container for documents | `stfdeb3` / `docs-<alias>` | used when you create a blob knowledge source |
@@ -73,7 +73,7 @@ Facilitators usually pre-assign these. If you have rights to do it yourself:
 
 ```bash
 # project managed identity -> search reader
-az role assignment create --assignee <project-MI-principal-id> --role "Search Index Data Reader" --scope <search-resource-id>
+az role assignment create --assignee  6b048e77-a8e1-4d43-a1b2-9f0d0a85668b --role "Search Index Data Reader" --scope /subscriptions/e68da77e-d26f-4da2-92d5-d5b490dc0014/resourceGroups/rg-fde-capstone-b4/providers/Microsoft.Search/searchServices/srch-fde-b4-iehht
 ```
 
 ## 6. Common Day 1 blockers

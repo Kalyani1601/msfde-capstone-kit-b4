@@ -3,7 +3,7 @@
 ## Submission checklist: due before the Day 3 session closes
 
 Put everything in a folder named `submission-<alias>-<usecase>/` (zip it or push a branch, whichever your facilitator asks for).
-
+ I ned to 
 | # | Item | Contents | ✔ |
 |---|---|---|---|
 | 1 | **Project report** | Completed `templates/project-report-template.md` (Markdown or exported to PDF/DOCX) | ☐ |
